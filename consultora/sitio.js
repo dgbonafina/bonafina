@@ -1,8 +1,10 @@
 'use strict';
 
-const menuButton = document.querySelector('.menu-boton');
+const header = document.querySelector('.cabecera');
 const menu = document.querySelector('#menu');
-const compactScreen = window.matchMedia('(max-width: 680px)');
+const menuButton = document.querySelector('.menu-boton');
+const mobileNav = window.matchMedia('(max-width: 760px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function closeMenu() {
   menu.classList.remove('abierto');
@@ -11,18 +13,24 @@ function closeMenu() {
 
 function syncMenu() {
   closeMenu();
-  menuButton.hidden = !compactScreen.matches;
+  menuButton.hidden = !mobileNav.matches;
 }
 
-document.documentElement.classList.add('con-js');
+document.documentElement.classList.add('js');
 syncMenu();
-compactScreen.addEventListener('change', syncMenu);
+mobileNav.addEventListener('change', syncMenu);
 menuButton.addEventListener('click', () => {
-  const isOpen = menu.classList.toggle('abierto');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
+  const open = menu.classList.toggle('abierto');
+  menuButton.setAttribute('aria-expanded', String(open));
 });
-menu.addEventListener('click', event => {
+header.addEventListener('click', event => {
   if (event.target.closest('a')) closeMenu();
+});
+document.addEventListener('click', event => {
+  if (!header.contains(event.target)) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!header.contains(event.target)) closeMenu();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.classList.contains('abierto')) {
@@ -30,38 +38,149 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-document.addEventListener('click', event => {
-  if (!event.target.closest('.barra')) closeMenu();
+
+const services = document.querySelector('#servicios');
+const sectorNav = services.querySelector('.sectores');
+const tabs = Array.from(sectorNav.querySelectorAll('a'));
+const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+sectorNav.setAttribute('role', 'tablist');
+
+for (const [index, tab] of tabs.entries()) {
+  const panel = panels[index];
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  panel.tabIndex = 0;
+}
+
+function selectSector(index, animate = false) {
+  for (const [i, tab] of tabs.entries()) {
+    const selected = index === i;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panels[i].hidden = !selected;
+    panels[i].classList.toggle('cambia', selected && animate);
+  }
+}
+
+function sectorFromHash() {
+  return tabs.findIndex(tab => tab.hash === window.location.hash);
+}
+
+function alignServiceSection() {
+  services.scrollIntoView({ block: 'start' });
+}
+
+function openSector(index, fromHero = false) {
+  const tab = tabs[index];
+  selectSector(index, true);
+  if (window.location.hash !== tab.hash) {
+    history.pushState(null, '', tab.hash);
+  }
+  tab.focus({ preventScroll: true });
+  if (fromHero) alignServiceSection();
+  scheduleScrollUpdate();
+}
+
+function restoreSector() {
+  const index = sectorFromHash();
+  if (index >= 0) {
+    selectSector(index);
+    requestAnimationFrame(alignServiceSection);
+  } else if (!window.location.hash || window.location.hash === '#servicios') {
+    selectSector(0);
+  }
+}
+
+selectSector(Math.max(0, sectorFromHash()));
+if (sectorFromHash() >= 0) requestAnimationFrame(alignServiceSection);
+window.addEventListener('hashchange', restoreSector);
+
+function handleSectorLink(event) {
+  if (event.button !== 0 || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+  const link = event.target.closest('a');
+  if (!link) return;
+  const index = tabs.findIndex(tab => tab.hash === link.hash);
+  if (index < 0) return;
+  event.preventDefault();
+  openSector(index, !sectorNav.contains(link));
+}
+sectorNav.addEventListener('click', handleSectorLink);
+document.querySelector('.acciones').addEventListener('click', handleSectorLink);
+
+sectorNav.addEventListener('keydown', event => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const next = {
+    ArrowRight: (index + 1) % tabs.length,
+    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1
+  }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  openSector(next);
 });
 
-const filters = document.querySelector('.filtros');
-const filterButtons = Array.from(filters.querySelectorAll('button'));
-const cards = Array.from(document.querySelectorAll('[data-sector]'));
-const filterStatus = document.querySelector('#resultado-filtro');
+const hero = document.querySelector('.portada');
+const landscape = document.querySelector('[data-fondo]');
+const navLinks = Array.from(header.querySelectorAll('#menu a, .nav-contacto'));
+const sections = [hero, ...navLinks.slice(1).map(link => document.getElementById(link.hash.slice(1)))];
+let activeSection = -1;
+let pendingFrame = 0;
 
-function setFilter(sector) {
-  for (const button of filterButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.filtro === sector));
+function updateScroll() {
+  pendingFrame = 0;
+  const headerHeight = header.getBoundingClientRect().height;
+  const position = headerHeight + Math.min(window.innerHeight * .25, 160);
+  let index = 0;
+  for (const [i, section] of sections.entries()) {
+    if (section.getBoundingClientRect().top <= position) index = i;
   }
-  for (const card of cards) {
-    card.hidden = sector !== 'todos' && card.dataset.sector !== sector;
+  if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
+    index = sections.length - 1;
   }
-  const visible = cards.filter(card => !card.hidden).length;
-  filterStatus.textContent = visible === 1 ? 'Se muestra un área de trabajo.' : 'Se muestran ' + visible + ' áreas de trabajo.';
+  if (index !== activeSection) {
+    for (const [i, link] of navLinks.entries()) {
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    activeSection = index;
+  }
+  if (reducedMotion.matches) return;
+  const heroRect = hero.getBoundingClientRect();
+  if (heroRect.bottom > 0) {
+    const shift = Math.max(0, Math.min((headerHeight - heroRect.top) * .065, 22));
+    hero.style.setProperty('--retrato-y', shift.toFixed(1) + 'px');
+  }
+  const box = landscape.getBoundingClientRect();
+  if (box.top < window.innerHeight && box.bottom > 0) {
+    const centerOffset = window.innerHeight / 2 - box.top - box.height / 2;
+    const shift = Math.max(-26, Math.min(centerOffset * .07, 26));
+    landscape.style.setProperty('--fondo-y', shift.toFixed(1) + 'px');
+  }
 }
 
-filters.hidden = false;
-for (const button of filterButtons) {
-  button.addEventListener('click', () => setFilter(button.dataset.filtro));
+function scheduleScrollUpdate() {
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(updateScroll);
 }
-function revealLinkedCard() {
-  const target = document.getElementById(window.location.hash.slice(1));
-  if (target && target.matches('[data-sector]') && target.hidden) {
-    setFilter(target.dataset.sector);
-    target.scrollIntoView({ block: 'start' });
-  }
+window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+window.addEventListener('resize', scheduleScrollUpdate);
+window.addEventListener('load', scheduleScrollUpdate);
+reducedMotion.addEventListener('change', scheduleScrollUpdate);
+scheduleScrollUpdate();
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!reducedMotion.matches) entry.target.classList.add('entra');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .06 });
+  document.querySelectorAll('[data-entrada]').forEach(element => observer.observe(element));
 }
-window.addEventListener('hashchange', revealLinkedCard);
 
 const copyButton = document.querySelector('.copiar');
 const contactEmail = document.querySelector('.correo');
