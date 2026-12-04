@@ -95,12 +95,9 @@ h2 em { font-weight: 450; }
 .panel-texto li + li { margin-top: .3rem; }
 .trayectoria { background: var(--negro); color: var(--papel); }
 .perfil { display: grid; grid-template-columns: .91fr 1.09fr; gap: clamp(2.6rem,6.3vw,7rem); align-items: center; }
-.paisaje { position: relative; isolation: isolate; min-height: clamp(23rem,34vw,32rem); overflow: hidden; background: var(--carbon); }
-.paisaje picture { position: absolute; inset: -2rem 0; z-index: -2; transform: translate3d(0,var(--fondo-y,0px),0); }
-.paisaje picture img { height: 100%; object-fit: cover; object-position: 74% center; filter: grayscale(1) brightness(.66); }
-.foto-jornada { position: absolute; right: 11%; bottom: 0; height: 94%; width: auto; max-width: 74%; object-fit: contain; object-position: bottom; border: 4px solid #f8f8f8; border-bottom: 0; filter: saturate(.65); box-shadow: 0 6px 20px #0005; }
-.paisaje::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#000a,transparent 40%); }
-.origen { position: absolute; left: .85rem; bottom: .8rem; padding: .32rem .55rem; background: #111e; color: white; font-size: .79rem; }
+.paisaje { position: relative; min-height: clamp(23rem,34vw,32rem); overflow: hidden; background: var(--carbon); }
+.paisaje picture { position: absolute; inset: -2rem 0; transform: translate3d(0,var(--fondo-y,0px),0); }
+.paisaje picture img { height: 100%; object-fit: cover; object-position: 74% center; filter: grayscale(1); }
 .bio h2, .contacto h2 { margin: .65rem 0 1.2rem; }
 .bio > p:not(.rotulo), .proyecto p { color: #d4d4d4; line-height: 1.63; }
 .bio > p + p { margin-top: .75rem; }
