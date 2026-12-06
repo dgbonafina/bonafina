@@ -1,44 +1,7 @@
 'use strict';
 
 const header = document.querySelector('.cabecera');
-const menu = document.querySelector('#menu');
-const menuButton = document.querySelector('.menu-boton');
-const mobileNav = window.matchMedia('(max-width: 760px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function closeMenu() {
-  menu.classList.remove('abierto');
-  menuButton.setAttribute('aria-expanded', 'false');
-}
-
-function syncMenu() {
-  closeMenu();
-  menuButton.hidden = !mobileNav.matches;
-}
-
-document.documentElement.classList.add('js');
-syncMenu();
-mobileNav.addEventListener('change', syncMenu);
-menuButton.addEventListener('click', () => {
-  const open = menu.classList.toggle('abierto');
-  menuButton.setAttribute('aria-expanded', String(open));
-});
-header.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMenu();
-});
-document.addEventListener('click', event => {
-  if (!header.contains(event.target)) closeMenu();
-});
-document.addEventListener('focusin', event => {
-  if (!header.contains(event.target)) closeMenu();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('abierto')) {
-    closeMenu();
-    menuButton.focus();
-  }
-});
-
 const services = document.querySelector('#servicios');
 const sectorNav = services.querySelector('.sectores');
 const tabs = Array.from(sectorNav.querySelectorAll('a'));
@@ -125,7 +88,7 @@ sectorNav.addEventListener('keydown', event => {
 
 const hero = document.querySelector('.portada');
 const landscape = document.querySelector('[data-fondo]');
-const navLinks = Array.from(header.querySelectorAll('#menu a, .nav-contacto'));
+const navLinks = Array.from(header.querySelectorAll('#menu a[href^="#"], .nav-contacto'));
 const sections = [hero, ...navLinks.slice(1).map(link => document.getElementById(link.hash.slice(1)))];
 let activeSection = -1;
 let pendingFrame = 0;

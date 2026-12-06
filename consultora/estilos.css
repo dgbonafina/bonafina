@@ -101,6 +101,7 @@ h2 em { font-weight: 450; }
 .bio h2, .contacto h2 { margin: .65rem 0 1.2rem; }
 .bio > p:not(.rotulo), .proyecto p { color: #d4d4d4; line-height: 1.63; }
 .bio > p + p { margin-top: .75rem; }
+.bio .enlace-cv { margin-top: 1.15rem; }
 .proyecto { margin-top: 1.25rem; border-top: 1px solid #585858; }
 summary { display: flex; align-items: center; justify-content: space-between; gap: .8rem; list-style: none; padding-block: .9rem; font-size: .96rem; font-weight: 580; }
 summary::-webkit-details-marker { display: none; }

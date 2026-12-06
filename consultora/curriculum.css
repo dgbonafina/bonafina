@@ -1,0 +1,63 @@
+.cv-portada { background: var(--negro); color: var(--papel); }
+.cv-presentacion { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2.5rem; align-items: end; padding-block: clamp(2.8rem,5vw,5rem); }
+.cv-portada .rotulo { color: #ccc; }
+.cv-portada h1 { width: auto; font-size: clamp(3.15rem,6.1vw,6.2rem); line-height: 1; margin: .55rem 0 .9rem; }
+.cv-portada h1 em { white-space: nowrap; }
+.cv-titulo { font-size: clamp(1.05rem,1.6vw,1.35rem); font-weight: 560; }
+.cv-datos { border-left: 1px solid #555; padding-left: 1.5rem; color: #d6d6d6; }
+.cv-datos p + p { margin-top: .35rem; }
+.cv-datos a { color: white; }
+.cv-actualizado { font-size: .87rem; }
+.cv-cuerpo { display: grid; grid-template-columns: minmax(11rem,.32fr) minmax(0,1fr); column-gap: clamp(2rem,6.5vw,6rem); align-items: start; padding-block: clamp(2.5rem,5.5vw,5.5rem); }
+.cv-indice { position: sticky; top: calc(var(--barra) + 1.5rem); }
+.cv-indice .rotulo { color: var(--texto); }
+.cv-indice ul, .cv-puestos, .cv-estudios { list-style: none; margin: 0; padding: 0; }
+.cv-indice ul { margin-top: .7rem; }
+.cv-indice li { border-top: 1px solid var(--linea); }
+.cv-indice a { display: block; padding: .6rem .1rem; font-weight: 550; text-decoration: none; }
+.cv-indice a:hover, .cv-indice a:focus-visible { text-decoration: underline; }
+.cv-secciones { min-width: 0; }
+.cv-secciones section + section { margin-top: clamp(3rem,5vw,5rem); }
+.cv-secciones h2 { font-size: clamp(2.1rem,3.35vw,3.25rem); margin-bottom: 1.25rem; }
+.cv-secciones h3 { font-size: clamp(1.15rem,1.6vw,1.42rem); font-weight: 640; line-height: 1.2; letter-spacing: -.025em; }
+.cv-resumen { max-width: 60ch; margin-bottom: 1.3rem; color: var(--texto); }
+.cv-puestos > li { padding-block: 1.25rem; border-top: 1px solid var(--linea); display: grid; grid-template-columns: 8.25rem minmax(0,1fr); gap: 1.3rem; }
+.cv-periodo { display: block; font-size: .9rem; line-height: 1.45; color: #505050; font-variant-numeric: tabular-nums; }
+.cv-rol { font-size: .95rem; font-weight: 610; margin: .28rem 0 .4rem; }
+.cv-puestos p:not(.cv-rol), .cv-estudios p, .cv-grupo p, .cv-herramientas dd { color: var(--texto); }
+.cv-estudios li, .cv-grupo { border-top: 1px solid var(--linea); padding-block: 1rem; }
+.cv-estudios p, .cv-grupo p { margin-top: .3rem; }
+.cv-grupo ul { margin: .65rem 0 0; padding-left: 1.2rem; color: var(--texto); }
+.cv-grupo li { padding-left: .12rem; margin-bottom: .36rem; break-inside: avoid; }
+.cv-cursos-came { columns: 2 13.5rem; column-gap: 2.5rem; }
+.cv-herramientas { margin: 0; }
+.cv-herramientas > div { border-top: 1px solid var(--linea); padding-block: 1rem; }
+.cv-herramientas dt { font-size: 1.05rem; font-weight: 640; }
+.cv-herramientas dd { margin: .25rem 0 0; }
+@media (max-width: 840px) {
+  .cv-presentacion { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+  .cv-datos { border-left: 0; border-top: 1px solid #555; padding: .85rem 0 0; }
+  .cv-cuerpo { grid-template-columns: minmax(0,1fr); row-gap: 2rem; }
+  .cv-indice { position: static; }
+  .cv-indice ul { display: flex; flex-wrap: wrap; column-gap: 1.2rem; border-block: 1px solid var(--linea); }
+  .cv-indice li { border: 0; }
+}
+@media (max-width: 560px) {
+  .cv-puestos > li { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+  .cv-cursos-came { columns: 1; }
+}
+@media print {
+  html { scroll-padding: 0; }
+  .cabecera, .pie, .salto, .cv-indice { display: none; }
+  body, .cv-portada { background: white; color: black; }
+  .ancho { width: 100%; max-width: none; }
+  .cv-portada h1 { font-size: 28pt; }
+  .cv-portada h1 em, .cv-portada .rotulo, .cv-datos, .cv-datos a { color: black; }
+  .cv-presentacion, .cv-cuerpo { display: block; padding-block: .5rem; }
+  .cv-datos { border: 0; padding: .5rem 0; }
+  .cv-secciones h2 { font-size: 17pt; margin: 1rem 0 .5rem; break-after: avoid; }
+  .cv-secciones h3 { break-after: avoid; }
+  .cv-secciones section + section { margin-top: 1.25rem; }
+  .cv-puestos > li, .cv-estudios li, .cv-herramientas > div { padding-block: .45rem; break-inside: avoid; }
+  .cv-cursos-came { columns: 2; }
+}
