@@ -7,7 +7,6 @@
 .cv-datos { border-left: 1px solid #555; padding-left: 1.5rem; color: #d6d6d6; }
 .cv-datos p + p { margin-top: .35rem; }
 .cv-datos a { color: white; }
-.cv-actualizado { font-size: .87rem; }
 .cv-cuerpo { display: grid; grid-template-columns: minmax(11rem,.32fr) minmax(0,1fr); column-gap: clamp(2rem,6.5vw,6rem); align-items: start; padding-block: clamp(2.5rem,5.5vw,5.5rem); }
 .cv-indice { position: sticky; top: calc(var(--barra) + 1.5rem); }
 .cv-indice .rotulo { color: var(--texto); }
@@ -25,8 +24,11 @@
 .cv-periodo { display: block; font-size: .9rem; line-height: 1.45; color: #505050; font-variant-numeric: tabular-nums; }
 .cv-rol { font-size: .95rem; font-weight: 610; margin: .28rem 0 .4rem; }
 .cv-puestos p:not(.cv-rol), .cv-estudios p, .cv-grupo p, .cv-herramientas dd { color: var(--texto); }
+.cv-fuentes { margin-top: .6rem; font-size: .9rem; }
 .cv-estudios li, .cv-grupo { border-top: 1px solid var(--linea); padding-block: 1rem; }
 .cv-estudios p, .cv-grupo p { margin-top: .3rem; }
+.cv-diplomas time { display: block; margin-top: .35rem; font-size: .92rem; color: #505050; }
+.cv-grupo time { color: #505050; font-size: .94em; }
 .cv-grupo ul { margin: .65rem 0 0; padding-left: 1.2rem; color: var(--texto); }
 .cv-grupo li { padding-left: .12rem; margin-bottom: .36rem; break-inside: avoid; }
 .cv-cursos-came { columns: 2 13.5rem; column-gap: 2.5rem; }
