@@ -1,0 +1,58 @@
+.guia-portada { background: var(--negro); color: var(--papel); }
+.guia-cabecera { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); align-items: center; gap: clamp(2rem,5vw,5rem); padding-block: clamp(2.4rem,5vw,5rem); }
+.guia-portada .rotulo { color: #c4c4c4; }
+.guia-portada h1 { width: auto; max-width: 12ch; margin: .8rem 0 1.4rem; font-size: clamp(3.1rem,6.4vw,6.4rem); line-height: .97; }
+.guia-portada p:not(.rotulo) { max-width: 53ch; color: #ddd; }
+.guia-fuente-portada { display: inline-block; margin-top: .9rem; font-size: .93rem; }
+.guia-foto { position: relative; min-height: clamp(15rem,27vw,26rem); overflow: hidden; background: var(--carbon); }
+.guia-foto picture { position: absolute; inset: -3rem 0; transform: translate3d(0,var(--paralaje,0px),0); }
+.guia-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 73% center; filter: grayscale(1); }
+.guia-cuerpo { display: grid; grid-template-columns: minmax(11rem,.32fr) minmax(0,1fr); gap: clamp(2rem,6.5vw,6rem); align-items: start; padding-block: clamp(2.5rem,5.5vw,5.5rem); }
+.guia-indice { position: sticky; top: calc(var(--barra) + 1.3rem); }
+.guia-indice h2, .busqueda-guia label { display: block; margin: 0 0 .4rem; font-size: 1rem; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
+.busqueda-guia { margin-bottom: 1.4rem; }
+.busqueda-guia input { width: 100%; padding: .7rem .65rem; background: white; color: var(--tinta); border: 1px solid #838383; border-radius: .15rem; font: inherit; }
+.busqueda-guia button { min-height: 2.65rem; background: transparent; padding: .3rem 0; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+.busqueda-guia [role="status"] { font-size: .9rem; color: var(--texto); }
+.guia-indice ul, .guia-fichas { list-style: none; padding: 0; margin: 0; }
+.guia-indice li { border-top: 1px solid var(--linea); }
+.guia-indice a { display: block; padding: .55rem .05rem; text-decoration: none; }
+.guia-indice a:hover, .guia-indice a:focus-visible { text-decoration: underline; }
+.guia-contenido { min-width: 0; }
+.guia-contenido section { margin-bottom: clamp(2.6rem,5vw,4.4rem); }
+.guia-contenido section:last-child { margin-bottom: 0; }
+.guia-contenido h2 { font-size: clamp(2.1rem,3.5vw,3.5rem); }
+.guia-intro { margin: .75rem 0 .3rem; max-width: 63ch; color: var(--texto); }
+.fuente-categoria { display: inline-block; font-size: .92rem; padding-block: .35rem; }
+.guia-fichas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(1rem,3vw,2.4rem); margin-top: 1.1rem; }
+.guia-fichas li { border-top: 1px solid var(--linea); padding: .9rem 0 1.2rem; }
+.guia-fichas h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 640; letter-spacing: -.015em; }
+.guia-fichas h3 a { text-decoration-thickness: 1px; text-decoration-color: #999; }
+.guia-lugar { margin-top: .2rem; color: #545454; font-size: .89rem; }
+.guia-detalle { margin-top: .45rem; color: var(--texto); }
+.guia-lecturas { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .91rem; }
+.guia-nota { background: #eae9e6; padding-block: clamp(1.65rem,3.8vw,3rem); }
+.guia-nota p { max-width: 72ch; }
+.guia-nota p + p { margin-top: .55rem; }
+@media (max-width: 840px) {
+  .guia-cuerpo { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .guia-indice { position: static; }
+  .guia-indice ul { display: flex; gap: 0 1.2rem; flex-wrap: wrap; border-block: 1px solid var(--linea); }
+  .guia-indice li { border: 0; }
+  .busqueda-guia { max-width: 28rem; }
+}
+@media (max-width: 640px) {
+  .guia-cabecera { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
+  .guia-foto { min-height: 9rem; }
+  .guia-fichas { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guia-foto picture { transform: none; }
+}
+@media print {
+  .cabecera, .guia-indice, .guia-foto, .pie { display: none; }
+  .guia-cabecera, .guia-cuerpo { display: block; padding-block: 1rem; }
+  .guia-portada { color: black; background: white; }
+  .guia-portada h1 em, .guia-portada .rotulo, .guia-portada p:not(.rotulo) { color: black; }
+  .guia-fichas li { break-inside: avoid; }
+}

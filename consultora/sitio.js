@@ -1,7 +1,6 @@
 'use strict';
 
 const header = document.querySelector('.cabecera');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const services = document.querySelector('#servicios');
 const sectorNav = services.querySelector('.sectores');
 const tabs = Array.from(sectorNav.querySelectorAll('a'));
@@ -87,7 +86,6 @@ sectorNav.addEventListener('keydown', event => {
 });
 
 const hero = document.querySelector('.portada');
-const landscape = document.querySelector('[data-fondo]');
 const navLinks = Array.from(header.querySelectorAll('#menu a[href^="#"], .nav-contacto'));
 const sections = [hero, ...navLinks.slice(1).map(link => document.getElementById(link.hash.slice(1)))];
 let activeSection = -1;
@@ -111,18 +109,6 @@ function updateScroll() {
     }
     activeSection = index;
   }
-  if (reducedMotion.matches) return;
-  const heroRect = hero.getBoundingClientRect();
-  if (heroRect.bottom > 0) {
-    const shift = Math.max(0, Math.min((headerHeight - heroRect.top) * .065, 22));
-    hero.style.setProperty('--retrato-y', shift.toFixed(1) + 'px');
-  }
-  const box = landscape.getBoundingClientRect();
-  if (box.top < window.innerHeight && box.bottom > 0) {
-    const centerOffset = window.innerHeight / 2 - box.top - box.height / 2;
-    const shift = Math.max(-26, Math.min(centerOffset * .07, 26));
-    landscape.style.setProperty('--fondo-y', shift.toFixed(1) + 'px');
-  }
 }
 
 function scheduleScrollUpdate() {
@@ -131,19 +117,7 @@ function scheduleScrollUpdate() {
 window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 window.addEventListener('resize', scheduleScrollUpdate);
 window.addEventListener('load', scheduleScrollUpdate);
-reducedMotion.addEventListener('change', scheduleScrollUpdate);
 scheduleScrollUpdate();
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!reducedMotion.matches) entry.target.classList.add('entra');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: .06 });
-  document.querySelectorAll('[data-entrada]').forEach(element => observer.observe(element));
-}
 
 const copyButton = document.querySelector('.copiar');
 const contactEmail = document.querySelector('.correo');

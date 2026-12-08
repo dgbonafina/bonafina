@@ -2,15 +2,18 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
-  <title>Darío Bonafina | Consultora de turismo y hotelería</title>
-  <meta name="description" content="Darío Bonafina, magíster en Desarrollo y Gestión del Turismo. Consultoría para hoteles, negocios gastronómicos, municipios y provincias desde Santa Rosa, La Pampa.">
+  <title>Consultoría en turismo y hotelería en La Pampa | Darío Bonafina</title>
+  <meta name="description" content="Desde Santa Rosa, Darío Bonafina asesora a hoteles, restaurantes, panaderías y municipios en gestión turística. Explorá también la guía de experiencias de La Pampa.">
   <link rel="canonical" href="https://dgbonafina.github.io/bonafina/consultora/">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
   <meta property="og:locale" content="es_AR">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Darío Bonafina | Consultora de turismo y hotelería">
-  <meta property="og:description" content="Asesoramiento a hoteles y restaurantes en la gestión de sus negocios, y a municipios y provincias en la planificación turística.">
+  <meta property="og:title" content="Darío Bonafina | Consultoría en turismo y hotelería en La Pampa">
+  <meta property="og:description" content="Gestión de empresas y planificación turística desde Santa Rosa. Servicios para hoteles, gastronomía y gobiernos locales, con una guía de experiencias de La Pampa.">
   <meta property="og:url" content="https://dgbonafina.github.io/bonafina/consultora/">
   <meta property="og:image" content="https://dgbonafina.github.io/bonafina/consultora/assets/consultora-dario-bonafina.jpg">
   <meta property="og:image:width" content="1200">
@@ -19,9 +22,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/marca-db.png">
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/dm-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=4">
-  <script src="./menu.js" defer></script>
-  <script src="./sitio.js?v=3" defer></script>
+  <link rel="stylesheet" href="./estilos.css?v=5">
+  <script src="./menu.js?v=2" defer></script>
+  <script src="./movimiento.js" defer></script>
+  <script src="./sitio.js?v=4" defer></script>
 </head>
 <body id="inicio">
   <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -35,6 +39,7 @@
       <nav id="menu" aria-label="Navegación principal">
         <a href="#inicio" aria-current="location">Inicio</a>
         <a href="#servicios">Servicios</a>
+        <a href="./experiencias-la-pampa.html">Guía de La Pampa</a>
         <a href="#trayectoria">Sobre mí</a>
         <a href="./curriculum.html">Currículum</a>
         <a href="#metodo">Cómo trabajo</a>
@@ -42,20 +47,24 @@
       <a class="nav-contacto" href="#contacto">Contacto</a>
     </div>
   </header>
-  <main id="contenido" tabindex="-1">
+  <main id="contenido" tabindex="-1" itemscope itemtype="https://schema.org/Organization" itemid="https://dgbonafina.github.io/bonafina/consultora/#consultora">
+    <meta itemprop="name" content="Darío Bonafina · Consultoría en turismo y hotelería">
+    <meta itemprop="areaServed" content="La Pampa, Argentina">
+    <link itemprop="url" href="https://dgbonafina.github.io/bonafina/consultora/">
+    <link itemprop="founder" href="https://dgbonafina.github.io/bonafina/consultora/curriculum.html#dario-bonafina">
     <section class="portada" aria-labelledby="titulo">
       <div class="ancho portada-interior">
         <div class="portada-texto">
           <p class="rotulo">Consultoría en turismo y hotelería</p>
-          <h1 id="titulo">Darío<br><em>Bonafina.</em></h1>
+          <h1 id="titulo" data-letras>Darío<br><em>Bonafina.</em></h1>
           <p class="grado-hero">Magíster en Desarrollo y Gestión del Turismo</p>
-          <p class="presentacion">Acompaño a hoteles, restaurantes y panaderías en la gestión de sus negocios, y a municipios y provincias en la planificación de sus destinos.</p>
+          <p class="presentacion" itemprop="description">Desde Santa Rosa, La Pampa, acompaño a hoteles, restaurantes y panaderías en la gestión de sus negocios, y a municipios y provincias en la planificación de sus destinos.</p>
           <div class="acciones">
             <a class="boton boton-claro" href="#alojamientos">Servicios para empresas</a>
             <a class="boton boton-borde" href="#gestion-publica">Servicios para el sector público</a>
           </div>
         </div>
-        <div class="escena">
+        <div class="escena" data-paralaje>
           <picture>
             <source media="(max-width: 640px)" srcset="./assets/dario-bonafina-perfil-movil.webp">
             <img class="retrato" src="./assets/dario-bonafina-perfil.webp" width="860" height="1075" alt="Retrato de Darío Bonafina." fetchpriority="high">
@@ -64,10 +73,10 @@
       </div>
     </section>
 
-    <section id="servicios" class="bloque servicios" aria-labelledby="titulo-servicios">
+    <section id="servicios" class="bloque servicios" aria-labelledby="titulo-servicios" itemprop="hasOfferCatalog" itemscope itemtype="https://schema.org/OfferCatalog">
       <div class="ancho">
-        <div class="cabecera-servicios" data-entrada>
-          <h2 id="titulo-servicios">Servicios <em>por sector.</em></h2>
+        <div class="cabecera-servicios">
+          <h2 id="titulo-servicios" itemprop="name" data-letras>Servicios <em>por sector.</em></h2>
           <nav class="sectores" aria-label="Elegir sector">
             <a id="selector-alojamientos" href="#alojamientos">Alojamientos</a>
             <a id="selector-gastronomia" href="#gastronomia">Gastronomía</a>
@@ -75,10 +84,11 @@
           </nav>
         </div>
         <div id="oferta" class="oferta">
-          <article class="panel" id="alojamientos" data-sector="empresas" aria-labelledby="titulo-alojamientos">
+          <article class="panel" id="alojamientos" data-sector="empresas" aria-labelledby="titulo-alojamientos" itemprop="itemListElement" itemscope itemtype="https://schema.org/Offer">
             <figure class="foto-sector"><img class="foto-servicio" src="./assets/alojamiento.webp" width="740" height="470" alt="Habitación de una posada con ropa de cama de lino y mobiliario de madera." loading="lazy"></figure>
-            <div class="panel-texto">
-              <h3 id="titulo-alojamientos">Hoteles y alojamientos</h3>
+            <div class="panel-texto" itemprop="itemOffered" itemscope itemtype="https://schema.org/Service">
+              <meta itemprop="serviceType" content="Consultoría en hotelería">
+              <h3 id="titulo-alojamientos" itemprop="name">Hoteles y alojamientos</h3>
               <p>¿Cuánto conviene cobrar por habitación? Revisamos ocupación, tarifas y comisiones para definir cómo vender en cada temporada.</p>
                 <ul>
                 <li>Una matriz de tarifas por temporada y canal de venta.</li>
@@ -88,10 +98,11 @@
               <a class="boton boton-oscuro" href="mailto:dgbonafina@gmail.com?subject=Consulta%20sobre%20hoteler%C3%ADa%20y%20alojamientos">Consultar por mi alojamiento</a>
             </div>
           </article>
-          <article class="panel" id="gastronomia" data-sector="empresas" aria-labelledby="titulo-gastronomia">
+          <article class="panel" id="gastronomia" data-sector="empresas" aria-labelledby="titulo-gastronomia" itemprop="itemListElement" itemscope itemtype="https://schema.org/Offer">
             <figure class="foto-sector"><img class="foto-servicio" src="./assets/gastronomia.webp" width="740" height="470" alt="Empanadas al horno servidas en una mesa de madera." loading="lazy"></figure>
-            <div class="panel-texto">
-              <h3 id="titulo-gastronomia">Gastronomía</h3>
+            <div class="panel-texto" itemprop="itemOffered" itemscope itemtype="https://schema.org/Service">
+              <meta itemprop="serviceType" content="Consultoría para restaurantes y panaderías">
+              <h3 id="titulo-gastronomia" itemprop="name">Gastronomía</h3>
               <p>¿Qué margen deja cada plato o producto de panadería? Revisamos las compras, el rendimiento de cada receta y las ventas para definir precios.</p>
                 <ul>
                 <li>Fichas de costos por receta y cálculo del margen de cada preparación.</li>
@@ -101,10 +112,11 @@
               <a class="boton boton-oscuro" href="mailto:dgbonafina@gmail.com?subject=Consulta%20sobre%20gastronom%C3%ADa">Consultar por mi negocio</a>
             </div>
           </article>
-          <article class="panel" id="gestion-publica" data-sector="publico" aria-labelledby="titulo-publico">
+          <article class="panel" id="gestion-publica" data-sector="publico" aria-labelledby="titulo-publico" itemprop="itemListElement" itemscope itemtype="https://schema.org/Offer">
             <figure class="foto-sector"><img class="foto-servicio" src="./assets/territorio.webp" width="740" height="470" alt="Mapa desplegado y cuaderno de campo sobre una mesa de trabajo." loading="lazy"></figure>
-            <div class="panel-texto">
-              <h3 id="titulo-publico">Municipios y provincias</h3>
+            <div class="panel-texto" itemprop="itemOffered" itemscope itemtype="https://schema.org/Service">
+              <meta itemprop="serviceType" content="Planificación turística para municipios y provincias">
+              <h3 id="titulo-publico" itemprop="name">Municipios y provincias</h3>
               <p>¿Qué proyecto turístico conviene priorizar? Trabajamos con el equipo local para ordenar la oferta, evaluar inversiones y planificar su ejecución.</p>
                 <ul>
                 <li>Un inventario georreferenciado de atractivos, servicios y prestadores.</li>
@@ -118,17 +130,27 @@
       </div>
     </section>
 
+    <section id="guia-lapampa" class="acceso-guia" aria-labelledby="titulo-guia">
+      <div class="ancho acceso-guia-interior">
+        <h2 id="titulo-guia" data-letras>Experiencias turísticas <em>de La Pampa.</em></h2>
+        <div>
+          <p>¿Dónde remar en el río Colorado, pasar un día de campo o conocer la historia ranquel de Leuvucó? Buscá por actividad o localidad y consultá la ficha de Turismo de La Pampa.</p>
+          <a class="boton boton-oscuro" href="./experiencias-la-pampa.html">Explorar la guía de experiencias</a>
+        </div>
+      </div>
+    </section>
+
     <section id="trayectoria" class="bloque trayectoria" aria-labelledby="titulo-trayectoria">
       <div class="ancho perfil">
-        <figure class="paisaje" data-fondo>
+        <figure class="paisaje" data-paralaje>
           <picture>
             <source media="(max-width: 650px)" srcset="./assets/caldenal-movil.webp">
             <img src="./assets/caldenal.webp" width="1750" height="797" alt="Un caldén de copa ancha en medio de un pastizal." loading="lazy">
           </picture>
         </figure>
-        <div class="bio" data-entrada>
+        <div class="bio">
           <p class="rotulo">Sobre mí · Santa Rosa, La Pampa</p>
-          <h2 id="titulo-trayectoria">De la hotelería a la <em>gestión pública.</em></h2>
+          <h2 id="titulo-trayectoria" data-letras>De la hotelería a la <em>gestión pública.</em></h2>
           <p>Soy licenciado en Turismo y Hotelería por la Universidad Nacional de Quilmes. Trabajé en la recepción del Hotel Lihuel Calel de Santa Rosa, dirigí Libra Viajes y fundé Tu Paquete de Viajes. En gastronomía, llevé la administración y preparé los balances mensuales de Panaderías y Confiterías Santa Fe S.R.L.</p>
           <p>Entre 2015 y 2022 fui asesor y secretario privado del diputado José Rodolfo Silvestre Calvo en la Cámara de Diputados de La Pampa. Junto con el diputado impulsé, entre otras iniciativas, el Día del Emprendedor en La Pampa y un proyecto de ley para regular los alquileres en la provincia.</p>
           <p>Hoy trabajo con prestadores y municipios en el Área de Inversiones y Proyectos Turísticos de la Secretaría de Turismo de La Pampa. En la consultora combino esa experiencia con mi formación en gestión financiera de pymes, conducción de equipos y atención al cliente.</p>
@@ -143,8 +165,8 @@
 
     <section id="metodo" class="bloque metodo" aria-labelledby="titulo-metodo">
       <div class="ancho metodo-interior">
-        <div data-entrada>
-          <h2 id="titulo-metodo">Cómo <em>trabajo.</em></h2>
+        <div>
+          <h2 id="titulo-metodo" data-letras>Cómo <em>trabajo.</em></h2>
           <p class="intro-metodo">El punto de partida es la decisión que tenés por delante. Con eso definimos qué información hace falta y qué trabajo vale la pena encarar.</p>
         </div>
         <ol class="pasos">
@@ -156,10 +178,10 @@
     </section>
 
     <section id="contacto" class="contacto" aria-labelledby="titulo-contacto">
-      <div class="ancho contacto-interior" data-entrada>
+      <div class="ancho contacto-interior">
         <div>
           <p class="rotulo">Contacto</p>
-          <h2 id="titulo-contacto">Hablemos de <em>tu proyecto.</em></h2>
+          <h2 id="titulo-contacto" data-letras>Hablemos de <em>tu proyecto.</em></h2>
           <p>Contame desde dónde escribís, qué empresa u organismo representás y qué te gustaría resolver.</p>
         </div>
         <div class="canal">

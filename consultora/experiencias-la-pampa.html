@@ -1,0 +1,115 @@
+---
+layout: none
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Experiencias turísticas de La Pampa | Guía de Darío Bonafina</title>
+  <meta name="description" content="Qué hacer en La Pampa. Consultá experiencias rurales, culturales, de aventura, bienestar y turismo cinegético, por localidad y con enlaces a Turismo de La Pampa.">
+  <link rel="canonical" href="https://dgbonafina.github.io/bonafina/consultora/experiencias-la-pampa.html">
+  <link rel="alternate" type="application/json" href="./experiencias-la-pampa.json" title="Catálogo de experiencias de La Pampa">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Experiencias turísticas de La Pampa | Darío Bonafina">
+  <meta property="og:description" content="Una guía por actividad y localidad basada en el catálogo de la Secretaría de Turismo de La Pampa.">
+  <meta property="og:url" content="https://dgbonafina.github.io/bonafina/consultora/experiencias-la-pampa.html">
+  <meta property="og:image" content="https://dgbonafina.github.io/bonafina/consultora/assets/caldenal.webp">
+  <meta property="og:image:alt" content="Un caldén de copa ancha en el paisaje pampeano.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/marca-db.png">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/dm-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="./estilos.css?v=5">
+  <link rel="stylesheet" href="./guia.css">
+  <script src="./menu.js?v=2" defer></script>
+  <script src="./movimiento.js" defer></script>
+  <script src="./guia.js" defer></script>
+</head>
+<body id="inicio-guia">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="ancho barra">
+      <a class="marca" href="./#inicio" aria-label="Darío Bonafina, inicio"><span class="monograma" aria-hidden="true">db<span>.</span></span><span class="firma">Darío Bonafina<small>Consultoría turística</small></span></a>
+      <button class="menu-boton" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu" hidden><span class="menu-etiqueta">Menú</span> <span class="menu-icono" aria-hidden="true"></span></button>
+      <nav id="menu" aria-label="Navegación principal">
+        <a href="./#inicio">Inicio</a>
+        <a href="./#servicios">Servicios</a>
+        <a href="./experiencias-la-pampa.html" aria-current="page">Guía de La Pampa</a>
+        <a href="./#trayectoria">Sobre mí</a>
+        <a href="./curriculum.html">Currículum</a>
+        <a href="./#metodo">Cómo trabajo</a>
+      </nav>
+      <a class="nav-contacto" href="./#contacto">Contacto</a>
+    </div>
+  </header>
+  {% assign guia = site.data.experiencias_pampeanas %}
+  <main id="contenido" tabindex="-1" itemscope itemtype="https://schema.org/CollectionPage">
+    <link itemprop="url" href="https://dgbonafina.github.io/bonafina/consultora/experiencias-la-pampa.html">
+    <div class="guia-portada">
+      <div class="ancho guia-cabecera">
+        <div>
+          <p class="rotulo">Guía de La Pampa</p>
+          <h1 itemprop="name" data-letras>Experiencias turísticas <em>de La Pampa.</em></h1>
+          <p itemprop="description">¿Qué se puede hacer en La Pampa y en qué localidad? Esta guía reúne las cinco categorías del catálogo provincial y enlaza las fichas para planificar una visita.</p>
+          <a class="guia-fuente-portada" itemprop="citation" href="{{ guia.fuente | escape }}">Consultar el catálogo de Turismo de La Pampa</a>
+        </div>
+        <figure class="guia-foto" data-paralaje>
+          <picture><source media="(max-width: 640px)" srcset="./assets/caldenal-movil.webp"><img src="./assets/caldenal.webp" width="1750" height="797" alt="Copa de un caldén sobre el pastizal pampeano."></picture>
+        </figure>
+      </div>
+    </div>
+    <div class="ancho guia-cuerpo">
+      <aside class="guia-indice" aria-label="Explorar las experiencias">
+        <div id="busqueda-guia" class="busqueda-guia" role="search" aria-label="Buscar en la guía" hidden>
+          <label for="buscar-experiencia">Buscar en la guía</label>
+          <input id="buscar-experiencia" type="search" placeholder="Actividad o localidad" autocomplete="off" maxlength="120">
+          <button id="limpiar-filtro" type="button" hidden>Quitar filtro</button>
+          <p id="resultado-guia" role="status" aria-live="polite"></p>
+        </div>
+        <nav aria-label="Tipos de experiencia">
+          <h2>Tipos de experiencia</h2>
+          <ul>
+            {% for categoria in guia.categorias %}
+            <li><a href="#{{ categoria.id | escape }}">{{ categoria.nombre | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </aside>
+      <div class="guia-contenido">
+        {% for categoria in guia.categorias %}
+        <section id="{{ categoria.id | escape }}" data-categoria="{{ categoria.nombre | escape }}" aria-labelledby="titulo-{{ categoria.id | escape }}" itemprop="hasPart" itemscope itemtype="https://schema.org/WebPageElement">
+          <h2 id="titulo-{{ categoria.id | escape }}" itemprop="name" data-letras>{{ categoria.nombre | escape }}</h2>
+          <p class="guia-intro" itemprop="description">{{ categoria.descripcion | escape }}</p>
+          <a class="fuente-categoria" itemprop="citation" href="{{ categoria.fuente | escape }}">Ver {{ categoria.nombre | downcase | escape }} en Turismo de La Pampa</a>
+          <ul class="guia-fichas" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList" aria-label="Fichas de {{ categoria.nombre | downcase | escape }}">
+            {% for ficha in categoria.fichas %}
+            <li data-ficha itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+              <meta itemprop="position" content="{{ forloop.index }}">
+              <h3 itemprop="name">{% if ficha.fuente %}<a itemprop="url" href="{{ ficha.fuente | escape }}">{{ ficha.nombre | escape }}</a>{% else %}{{ ficha.nombre | escape }}{% endif %}</h3>
+              {% if ficha.lugar %}<p class="guia-lugar">{{ ficha.lugar | escape }}</p>{% endif %}
+              {% if ficha.detalle %}<p class="guia-detalle" itemprop="description">{{ ficha.detalle | escape }}</p>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          {% if categoria.lecturas %}<div class="guia-lecturas">{% for enlace in categoria.lecturas %}<a href="{{ enlace.url | escape }}">{{ enlace.nombre | escape }}</a>{% endfor %}</div>{% endif %}
+        </section>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="guia-nota">
+      <div class="ancho">
+        <p>Para organizar una salida, consultá con el establecimiento o la oficina de turismo local las fechas, el acceso y la necesidad de reserva.</p>
+        <p>La Secretaría también publica los <a href="https://turismo.lapampa.gob.ar/productos.html">productos turísticos provinciales</a> y el <a href="https://turismo.lapampa.gob.ar/calendario-de-eventos-y-fiestas-populares.html">calendario de eventos y fiestas populares</a>.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="pie">
+    <div class="ancho pie-interior"><a href="./" class="pie-firma">Darío Bonafina</a><span>Consultoría en turismo y hotelería</span><a href="./experiencias-la-pampa.json">Datos de la guía (JSON)</a><a href="./sitemap.xml">Mapa del sitio</a><a class="volver" href="#inicio-guia">Volver arriba</a></div>
+  </footer>
+</body>
+</html>

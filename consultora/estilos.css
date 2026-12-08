@@ -72,7 +72,7 @@ h1 em { color: #f8f8f8; font-weight: 480; padding-right: .05em; }
 .boton-oscuro:hover { background: #383838; }
 .escena { align-self: stretch; min-width: 0; position: relative; }
 .escena picture { position: absolute; inset: 0 -9% 0 -5%; overflow: hidden; mask-image: linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent); }
-.retrato { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; transform: translate3d(0,var(--retrato-y,0px),0) scale(1.055); transform-origin: center 34%; filter: grayscale(1) contrast(1.025); }
+.retrato { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; transform: translate3d(0,var(--paralaje,0px),0) scale(1.1); transform-origin: center; filter: grayscale(1) contrast(1.025); }
 h2 { font-size: clamp(2.65rem,4.25vw,4.45rem); font-weight: 610; line-height: 1.03; letter-spacing: -.063em; }
 h2 em { font-weight: 450; }
 .servicios { background: var(--papel); }
@@ -96,7 +96,7 @@ h2 em { font-weight: 450; }
 .trayectoria { background: var(--negro); color: var(--papel); }
 .perfil { display: grid; grid-template-columns: .91fr 1.09fr; gap: clamp(2.6rem,6.3vw,7rem); align-items: center; }
 .paisaje { position: relative; min-height: clamp(23rem,34vw,32rem); overflow: hidden; background: var(--carbon); }
-.paisaje picture { position: absolute; inset: -2rem 0; transform: translate3d(0,var(--fondo-y,0px),0); }
+.paisaje picture { position: absolute; inset: -3rem 0; transform: translate3d(0,var(--paralaje,0px),0); }
 .paisaje picture img { height: 100%; object-fit: cover; object-position: 74% center; filter: grayscale(1); }
 .bio h2, .contacto h2 { margin: .65rem 0 1.2rem; }
 .bio > p:not(.rotulo), .proyecto p { color: #d4d4d4; line-height: 1.63; }
@@ -136,15 +136,21 @@ details[open] .signo::after { transform: rotate(0); }
 .pie-interior { min-height: 4.6rem; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.3rem; color: #c6c6c6; font-size: .88rem; }
 .pie-firma { font-weight: 650; color: white; text-decoration: none; }
 .volver { margin-left: auto; }
+.palabra-animada { display: inline-block; white-space: nowrap; }
+.palabra-animada > span { display: inline-block; }
+.acceso-guia { padding-block: clamp(2.7rem,5.6vw,5rem); border-top: 1px solid var(--linea); background: #eae9e6; }
+.acceso-guia-interior { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); align-items: center; gap: clamp(2rem,8vw,7rem); }
+.acceso-guia h2 { max-width: 15ch; }
+.acceso-guia p { max-width: 49ch; color: var(--texto); }
+.acceso-guia .boton { margin-top: 1rem; }
 @media (max-width: 940px) {
   .portada-interior { grid-template-columns: 1.21fr .79fr; }
   .escena picture { inset-inline: -8% -12%; }
   .cabecera-servicios { align-items: center; }
   .panel { grid-template-columns: .83fr 1fr; }
 }
-@media (max-width: 760px) {
+@media (max-width: 980px) {
   :root { --barra: 4rem; }
-  .ancho { width: calc(100% - 2.5rem); }
   .barra { flex-wrap: wrap; gap: .4rem .9rem; }
   .js .barra { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 0 .65rem; }
   .menu-boton:not([hidden]) { display: inline-flex; grid-column: 2; grid-row: 1; min-height: 2.75rem; justify-content: center; }
@@ -154,6 +160,10 @@ details[open] .signo::after { transform: rotate(0); }
   .js #menu { display: none; }
   .js #menu.abierto { display: grid; grid-column: 1/-1; grid-row: 2; grid-template-columns: 1fr 1fr; padding: .3rem 0 .75rem; border-top: 1px solid #444; }
   #menu a { width: fit-content; }
+}
+@media (max-width: 760px) {
+  .ancho { width: calc(100% - 2.5rem); }
+  .acceso-guia-interior { grid-template-columns: minmax(0,1fr); gap: 1rem; }
   .portada-interior { min-height: 30rem; }
   .portada-texto { padding-block: 2.6rem; }
   h1 { font-size: clamp(4.2rem,10vw,5.15rem); }
@@ -177,7 +187,7 @@ details[open] .signo::after { transform: rotate(0); }
   .grado-hero { width: 54%; min-height: 3.2rem; max-width: 17.5rem; font-size: 1rem; }
   .escena { position: absolute; top: 0; right: -1rem; width: 49%; height: clamp(13rem,47vw,18rem); pointer-events: none; mask-image: linear-gradient(0deg,transparent,#000 24%); }
   .escena picture { inset: 0; mask-image: linear-gradient(90deg,transparent,#000 19%,#000 85%,transparent); }
-  .retrato { object-position: center 29%; transform: none; }
+  .retrato { object-position: center 29%; }
   .presentacion { width: 100%; margin-top: 1.15rem; max-width: 35rem; }
   .acciones { margin-top: 1.1rem; gap: .55rem; }
   .acciones .boton { min-height: 2.8rem; }
@@ -217,6 +227,6 @@ details[open] .signo::after { transform: rotate(0); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .retrato { --retrato-y: 0px !important; }
-  .paisaje picture { --fondo-y: 0px !important; }
+  .retrato { transform: none; }
+  .paisaje picture { transform: none; }
 }

@@ -4,7 +4,7 @@
   const header = document.querySelector('.cabecera');
   const menu = document.querySelector('#menu');
   const menuButton = document.querySelector('.menu-boton');
-  const mobileNav = window.matchMedia('(max-width: 760px)');
+  const mobileNav = window.matchMedia('(max-width: 980px)');
 
   function closeMenu() {
     menu.classList.remove('abierto');

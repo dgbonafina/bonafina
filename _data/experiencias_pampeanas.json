@@ -1,0 +1,85 @@
+{
+  "titulo": "Experiencias turísticas de La Pampa",
+  "idioma": "es-AR",
+  "fuente": "https://turismo.lapampa.gob.ar/experiencias.html",
+  "organismo": "Secretaría de Turismo de La Pampa",
+  "categorias": [
+    {
+      "id": "aventura",
+      "nombre": "Aventura",
+      "fuente": "https://turismo.lapampa.gob.ar/aventura.html",
+      "descripcion": "En La Pampa se puede remar en el río Colorado, recorrer senderos de monte y observar aves en el caldenal. El portal provincial distingue cuatro tipos de actividad.",
+      "fichas": [
+        {"nombre":"Actividades náuticas","detalle":"La ficha recorre el embalse de Casa de Piedra, el río Colorado en La Adela y las lagunas de General Pico, Santa Rosa, Uriburu y Utracán, cerca de General Acha. Según el lugar, menciona kayak, canotaje o navegación a vela.","fuente":"https://turismo.lapampa.gob.ar/actividad-nautica.html"},
+        {"nombre":"Actividades terrestres","detalle":"Una opción para caminar son los senderos del Parque Nacional Lihué Calel. La ficha provincial reúne las propuestas terrestres.","fuente":"https://turismo.lapampa.gob.ar/actividad-terrestre.html"},
+        {"nombre":"Ecoturismo","detalle":"El bosque de caldén de la Reserva Provincial Parque Luro es un lugar para observar aves. En la Reserva Provincial Pichi Mahuida, el paisaje cambia al llegar a la ribera del río Colorado.","fuente":"https://turismo.lapampa.gob.ar/ecoturismo.html"},
+        {"nombre":"Actividades aéreas","detalle":"La Secretaría reúne aquí la información para consultar las propuestas de vuelo en la provincia.","fuente":"https://turismo.lapampa.gob.ar/actividades-aereas.html"}
+      ],
+      "lecturas":[
+        {"nombre":"Senderos de La Pampa","url":"https://patagonia.gob.ar/senderos/senderos-la-pampa/"},
+        {"nombre":"Plano de Parque Luro (PDF)","url":"https://turismo.lapampa.gob.ar/images/pdf/PLANO_PARQUE_LURO.pdf"},
+        {"nombre":"Guía de Pichi Mahuida (PDF)","url":"https://turismo.lapampa.gob.ar/images/pdf/PICHI_MAHUIDA.pdf"}
+      ]
+    },
+    {
+      "id": "bienestar",
+      "nombre": "Bienestar",
+      "fuente": "https://turismo.lapampa.gob.ar/bienestar.html",
+      "descripcion": "La propuesta combina las termas de Bernardo Larroudé y los servicios de spa de dos hoteles de Santa Rosa. Cada establecimiento informa sus condiciones de acceso.",
+      "fichas": [
+        {"nombre":"La Campiña","lugar":"Santa Rosa","detalle":"Spa en un establecimiento hotelero de la capital provincial.","fuente":"https://turismo.lapampa.gob.ar/la-campina.html"},
+        {"nombre":"Termas de Bernardo Larroudé","lugar":"Bernardo Larroudé","detalle":"Complejo termal en el norte de La Pampa.","fuente":"https://turismo.lapampa.gob.ar/bernardo-larraude.html"},
+        {"nombre":"Mercure","lugar":"Santa Rosa","detalle":"Propuesta de spa vinculada al hotel de Santa Rosa.","fuente":"https://turismo.lapampa.gob.ar/mercure.html"}
+      ]
+    },
+    {
+      "id": "cinegetica",
+      "nombre": "Cinegética",
+      "fuente": "https://turismo.lapampa.gob.ar/cinegetica.html",
+      "descripcion": "El Área de Fiscalización de Turismo publica un listado de establecimientos. Para conocer las habilitaciones y condiciones vigentes, la ficha remite a la Dirección de Recursos Naturales de La Pampa.",
+      "fichas": [
+        {"nombre":"El Chillen","lugar":"Carro Quemado"},
+        {"nombre":"La Perichona","lugar":"Guatraché"},
+        {"nombre":"Caichue","lugar":"Loventué"}
+      ]
+    },
+    {
+      "id": "cultural",
+      "nombre": "Cultural",
+      "fuente": "https://turismo.lapampa.gob.ar/cultural.html",
+      "descripcion": "Los recorridos de esta sección acercan al visitante a la historia ranquel y a las comunidades de inmigrantes. El catálogo también incluye artesanías, fiestas populares, gastronomía y tradiciones ecuestres.",
+      "fichas": [
+        {"nombre":"Colonia Menonita","lugar":"Guatraché","detalle":"La visita permite conocer oficios como la quesería y la carpintería. La Secretaría recomienda coordinarla con guías locales de Guatraché."},
+        {"nombre":"Herencia Alemana del Volga","lugar":"Alpachiri","detalle":"El circuito enlaza el Museo Histórico Municipal Gloria E. Sabugo, templos de la localidad y el antiguo almacén Doña Plácida. Incluye saberes artesanales y gastronomía de la colectividad."},
+        {"nombre":"Parque Indígena Leuvucó","lugar":"Victorica","detalle":"Sitio de memoria de la Nación Ranquel vinculado al lonko Panguitruz Nürü, conocido como Mariano Rosas. Allí se celebra el We Tripantü."},
+        {"nombre":"Museos de La Pampa","detalle":"Directorio provincial para elegir museos y planificar visitas según el destino.","fuente":"https://turismo.lapampa.gob.ar/museos.html"},
+        {"nombre":"Turismo religioso","detalle":"La Secretaría dedica una ficha a los recorridos y lugares vinculados a la fe en la provincia.","fuente":"https://turismo.lapampa.gob.ar/turismo-religioso.html"}
+      ]
+    },
+    {
+      "id": "rural",
+      "nombre": "Rural",
+      "fuente": "https://turismo.lapampa.gob.ar/rural.html",
+      "descripcion": "Las estancias y los alojamientos de campo proponen distintas formas de conocer la provincia. En Carro Quemado se puede visitar un museo de arte en una estancia. En Sarah, la gastronomía forma parte de la visita a una casona rural.",
+      "fichas": [
+        {"nombre":"A Puro Campo","lugar":"General Acha","detalle":"Establecimiento agroganadero con propuestas de recreación en el valle.","fuente":"https://turismo.lapampa.gob.ar/a-puro-campo.html"},
+        {"nombre":"Hostal Naicó","lugar":"Naicó","detalle":"Alojamiento ligado a la historia del pueblo y sus antiguas construcciones.","fuente":"https://turismo.lapampa.gob.ar/hostal-naico.html"},
+        {"nombre":"La Holanda","lugar":"Carro Quemado","detalle":"Estancia donde se encuentra el Museo Atelier Antonio Ortiz Echagüe.","fuente":"https://turismo.lapampa.gob.ar/la-holanda.html"},
+        {"nombre":"La Pampeana","lugar":"Sarah","detalle":"Hotel rural con gastronomía en una casona de principios del siglo XX.","fuente":"https://turismo.lapampa.gob.ar/la-pampeana.html"},
+        {"nombre":"Los Olivos","lugar":"Alpachiri","detalle":"Casa de campo con espacios de recreación familiar.","fuente":"https://turismo.lapampa.gob.ar/los-olvios.html"},
+        {"nombre":"Los Sauces","fuente":"https://turismo.lapampa.gob.ar/los-sauces.html"},
+        {"nombre":"Nehuen Mapu","lugar":"Quehué","detalle":"Alojamiento rural entre médanos y monte de caldén.","fuente":"https://turismo.lapampa.gob.ar/nehuen-mapu.html"},
+        {"nombre":"San Carlos","lugar":"Luan Toro","detalle":"Estancia del caldenal con paseos ecuestres guiados.","fuente":"https://turismo.lapampa.gob.ar/san-carlos.html"},
+        {"nombre":"San Francisco","lugar":"Speluzzi","detalle":"Alojamiento en la zona rural de la localidad.","fuente":"https://turismo.lapampa.gob.ar/san-francisco.html"},
+        {"nombre":"Terra Pampa","lugar":"El Durazno","detalle":"Establecimiento de alojamiento en el monte nativo.","fuente":"https://turismo.lapampa.gob.ar/terra-pampa.html"},
+        {"nombre":"Vetter Nisio","lugar":"Colonia Barón","detalle":"Campo turístico para visitas de día.","fuente":"https://turismo.lapampa.gob.ar/vetter-nisio.html"},
+        {"nombre":"Villaverde","lugar":"Santa Rosa","detalle":"Estancia con museo y actividades vinculadas a la vida de campo.","fuente":"https://turismo.lapampa.gob.ar/villaverde.html"},
+        {"nombre":"El Trébol","lugar":"Ataliva Roca","detalle":"Propuesta de campo que incluye tradiciones y cocina criolla.","fuente":"https://turismo.lapampa.gob.ar/el-trebol.html"}
+      ],
+      "lecturas":[
+        {"nombre":"Turismo rural en La Pampa · Visit Argentina","url":"https://www.argentina.travel/actividades/turismo-rural-en-la-pampa"},
+        {"nombre":"Estancias y localidades pampeanas · InfoPico","url":"https://www.infopico.com/2026/06/20/turismo-rural-en-la-pampa-una-guia-con-17-propuestas-para-desconectar-y-vivir-la-experiencia-del-campo/"}
+      ]
+    }
+  ]
+}

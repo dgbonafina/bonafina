@@ -2,11 +2,14 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
-  <title>Currículum de Darío Gabriel Bonafina | Consultoría turística</title>
+  <title>Darío Gabriel Bonafina | Currículum en gestión turística de La Pampa</title>
   <meta name="description" content="Trayectoria profesional, formación y cursos de Darío Gabriel Bonafina. Experiencia en turismo, hotelería, gastronomía y gestión pública en La Pampa.">
   <link rel="canonical" href="https://dgbonafina.github.io/bonafina/consultora/curriculum.html">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
   <meta property="og:locale" content="es_AR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Currículum de Darío Gabriel Bonafina">
@@ -17,9 +20,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/marca-db.png">
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/dm-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=4">
+  <link rel="stylesheet" href="./estilos.css?v=5">
   <link rel="stylesheet" href="./curriculum.css?v=2">
-  <script src="./menu.js" defer></script>
+  <script src="./menu.js?v=2" defer></script>
+  <script src="./movimiento.js" defer></script>
 </head>
 <body id="inicio-cv">
   <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -33,6 +37,7 @@
       <nav id="menu" aria-label="Navegación principal">
         <a href="./#inicio">Inicio</a>
         <a href="./#servicios">Servicios</a>
+        <a href="./experiencias-la-pampa.html">Guía de La Pampa</a>
         <a href="./#trayectoria">Sobre mí</a>
         <a href="./curriculum.html" aria-current="page">Currículum</a>
         <a href="./#metodo">Cómo trabajo</a>
@@ -40,12 +45,14 @@
       <a class="nav-contacto" href="./#contacto">Contacto</a>
     </div>
   </header>
-  <main id="contenido" tabindex="-1">
-    <div class="cv-portada">
+  <main id="contenido" tabindex="-1" itemscope itemtype="https://schema.org/ProfilePage">
+    <link itemprop="url" href="https://dgbonafina.github.io/bonafina/consultora/curriculum.html">
+    <div id="dario-bonafina" class="cv-portada" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemid="https://dgbonafina.github.io/bonafina/consultora/curriculum.html#dario-bonafina">
+      <meta itemprop="name" content="Darío Gabriel Bonafina">
       <div class="ancho cv-presentacion">
         <div>
           <p class="rotulo">Currículum</p>
-          <h1>Darío Gabriel <em>Bonafina.</em></h1>
+          <h1 data-letras>Darío Gabriel <em>Bonafina.</em></h1>
           <p class="cv-titulo">Magíster en Desarrollo y Gestión del Turismo</p>
         </div>
         <div class="cv-datos">
@@ -67,7 +74,7 @@
       </nav>
       <div class="cv-secciones">
         <section id="experiencia" aria-labelledby="titulo-experiencia">
-          <h2 id="titulo-experiencia">Experiencia <em>profesional.</em></h2>
+          <h2 id="titulo-experiencia" data-letras>Experiencia <em>profesional.</em></h2>
           <p class="cv-resumen">Mi trabajo se reparte entre la gestión de empresas y la planificación turística en La Pampa. Me interesa mejorar la atención que recibe el viajero y ayudar a los equipos a resolver problemas de gestión con la información que tienen a mano.</p>
           <ol class="cv-puestos">
             <li>
@@ -146,7 +153,7 @@
           </ol>
         </section>
         <section id="formacion" aria-labelledby="titulo-formacion">
-          <h2 id="titulo-formacion">Formación <em>académica.</em></h2>
+          <h2 id="titulo-formacion" data-letras>Formación <em>académica.</em></h2>
           <ul class="cv-estudios">
             <li><h3>Magíster en Desarrollo y Gestión del Turismo</h3><p>Universidad Nacional de Quilmes.</p></li>
             <li><h3>Licenciado en Turismo y Hotelería</h3><p>Universidad Nacional de Quilmes.</p><p>Universidad del Salvador.</p></li>
@@ -157,7 +164,7 @@
           </ul>
         </section>
         <section id="diplomaturas" aria-labelledby="titulo-diplomaturas">
-          <h2 id="titulo-diplomaturas"><em>Diplomaturas.</em></h2>
+          <h2 id="titulo-diplomaturas" data-letras><em>Diplomaturas.</em></h2>
           <ul class="cv-estudios cv-diplomas">
             <li>
               <h3>Diplomatura en Gestión Turística</h3>
@@ -172,7 +179,7 @@
           </ul>
         </section>
         <section id="cursos" aria-labelledby="titulo-cursos">
-          <h2 id="titulo-cursos">Cursos y <em>capacitación.</em></h2>
+          <h2 id="titulo-cursos" data-letras>Cursos y <em>capacitación.</em></h2>
           <div class="cv-grupo">
             <h3>Comunicación y gestión de negocios</h3>
             <ul>
@@ -262,7 +269,7 @@
           </div>
         </section>
         <section id="idiomas" aria-labelledby="titulo-idiomas">
-          <h2 id="titulo-idiomas">Idiomas y <em>herramientas.</em></h2>
+          <h2 id="titulo-idiomas" data-letras>Idiomas y <em>herramientas.</em></h2>
           <dl class="cv-herramientas">
             <div><dt>Inglés y portugués</dt><dd>Realicé los tests de nivelación de inglés y de portugués con orientación a negocios de CAME Educativa.</dd></div>
             <div><dt>Sistemas de trabajo</dt><dd>Amadeus, herramientas digitales de gestión, ofimática y canales de venta en línea.</dd></div>
