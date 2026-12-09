@@ -9,14 +9,14 @@ layout: none
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
-  <title>Experiencias turísticas de La Pampa | Guía de Darío Bonafina</title>
+  <title>Qué hacer en La Pampa | Guía de turismo de Darío Bonafina</title>
   <meta name="description" content="Qué hacer en La Pampa. Consultá experiencias rurales, culturales, de aventura, bienestar y turismo cinegético, por localidad y con enlaces a Turismo de La Pampa.">
   <link rel="canonical" href="https://dgbonafina.github.io/bonafina/consultora/experiencias-la-pampa.html">
   <link rel="alternate" type="application/json" href="./experiencias-la-pampa.json" title="Catálogo de experiencias de La Pampa">
   <link rel="sitemap" type="application/xml" href="./sitemap.xml">
   <meta property="og:locale" content="es_AR">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Experiencias turísticas de La Pampa | Darío Bonafina">
+  <meta property="og:title" content="Qué hacer en La Pampa | Guía de turismo de Darío Bonafina">
   <meta property="og:description" content="Una guía por actividad y localidad basada en el catálogo de la Secretaría de Turismo de La Pampa.">
   <meta property="og:url" content="https://dgbonafina.github.io/bonafina/consultora/experiencias-la-pampa.html">
   <meta property="og:image" content="https://dgbonafina.github.io/bonafina/consultora/assets/caldenal.webp">
@@ -24,7 +24,7 @@ layout: none
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/marca-db.png">
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/dm-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=5">
+  <link rel="stylesheet" href="./estilos.css?v=6">
   <link rel="stylesheet" href="./guia.css">
   <script src="./menu.js?v=2" defer></script>
   <script src="./movimiento.js" defer></script>
@@ -55,7 +55,7 @@ layout: none
         <div>
           <p class="rotulo">Guía de La Pampa</p>
           <h1 itemprop="name" data-letras>Experiencias turísticas <em>de La Pampa.</em></h1>
-          <p itemprop="description">¿Qué se puede hacer en La Pampa y en qué localidad? Esta guía reúne las cinco categorías del catálogo provincial y enlaza las fichas para planificar una visita.</p>
+          <p itemprop="description">¿Qué podés hacer en La Pampa? Remar en el río Colorado, recorrer el caldenal de Parque Luro o conocer la historia ranquel en Leuvucó, cerca de Victorica. Buscá por actividad o localidad y consultá las fichas de la Secretaría de Turismo de La Pampa para planificar tu visita.</p>
           <a class="guia-fuente-portada" itemprop="citation" href="{{ guia.fuente | escape }}">Consultar el catálogo de Turismo de La Pampa</a>
         </div>
         <figure class="guia-foto" data-paralaje>
@@ -86,7 +86,7 @@ layout: none
           <h2 id="titulo-{{ categoria.id | escape }}" itemprop="name" data-letras>{{ categoria.nombre | escape }}</h2>
           <p class="guia-intro" itemprop="description">{{ categoria.descripcion | escape }}</p>
           <a class="fuente-categoria" itemprop="citation" href="{{ categoria.fuente | escape }}">Ver {{ categoria.nombre | downcase | escape }} en Turismo de La Pampa</a>
-          <ul class="guia-fichas" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList" aria-label="Fichas de {{ categoria.nombre | downcase | escape }}">
+          <ul class="guia-fichas" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList" aria-labelledby="titulo-{{ categoria.id | escape }}">
             {% for ficha in categoria.fichas %}
             <li data-ficha itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
               <meta itemprop="position" content="{{ forloop.index }}">
@@ -105,6 +105,7 @@ layout: none
       <div class="ancho">
         <p>Para organizar una salida, consultá con el establecimiento o la oficina de turismo local las fechas, el acceso y la necesidad de reserva.</p>
         <p>La Secretaría también publica los <a href="https://turismo.lapampa.gob.ar/productos.html">productos turísticos provinciales</a> y el <a href="https://turismo.lapampa.gob.ar/calendario-de-eventos-y-fiestas-populares.html">calendario de eventos y fiestas populares</a>.</p>
+        <p>Si trabajás en una agencia y querés convertir un recorrido en una excursión, conocé el <a href="./agencias-de-viajes.html">asesoramiento para agencias de viajes y turismo receptivo</a>.</p>
       </div>
     </div>
   </main>

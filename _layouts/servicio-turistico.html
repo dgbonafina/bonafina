@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>{{ page.titulo | escape }} | Darío Bonafina</title>
+  <meta name="description" content="{{ page.descripcion | escape }}">
+  <link rel="canonical" href="https://dgbonafina.github.io/bonafina{{ page.url | escape }}">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.titulo | escape }} | Darío Bonafina">
+  <meta property="og:description" content="{{ page.descripcion | escape }}">
+  <meta property="og:url" content="https://dgbonafina.github.io/bonafina{{ page.url | escape }}">
+  <meta property="og:image" content="https://dgbonafina.github.io/bonafina/consultora/assets/{{ page.foto | escape }}">
+  <meta property="og:image:alt" content="{{ page.alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/marca-db.png">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/dm-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="./estilos.css?v=6">
+  <link rel="stylesheet" href="./servicios.css">
+  <script src="./menu.js?v=2" defer></script>
+  <script src="./movimiento.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="ancho barra">
+      <a class="marca" href="./" aria-label="Darío Bonafina, inicio"><span class="monograma" aria-hidden="true">db<span>.</span></span><span class="firma">Darío Bonafina<small>Consultoría turística</small></span></a>
+      <button class="menu-boton" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu" hidden><span class="menu-etiqueta">Menú</span> <span class="menu-icono" aria-hidden="true"></span></button>
+      <nav id="menu" aria-label="Navegación principal">
+        <a href="./">Inicio</a>
+        <a href="./#servicios">Servicios</a>
+        <a href="./experiencias-la-pampa.html">Guía de La Pampa</a>
+        <a href="./#trayectoria">Sobre mí</a>
+        <a href="./curriculum.html">Currículum</a>
+        <a href="./#metodo">Cómo trabajo</a>
+      </nav>
+      <a class="nav-contacto" href="#consulta">Contacto</a>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1" itemscope itemtype="https://schema.org/Service">
+    <link itemprop="url" href="https://dgbonafina.github.io/bonafina{{ page.url | escape }}">
+    <link itemprop="provider" href="https://dgbonafina.github.io/bonafina/consultora/#consultora">
+    <meta itemprop="serviceType" content="{{ page.titulo | escape }}">
+    <div class="servicio-portada">
+      <div class="ancho servicio-apertura">
+        <div>
+          <nav class="ruta-servicio" aria-label="Ruta de navegación">
+            <a href="./">Consultora</a><span aria-hidden="true">/</span><a href="./#servicios">Servicios</a>
+          </nav>
+          <h1 itemprop="name" data-letras>{{ page.encabezado | escape }}</h1>
+          <p class="servicio-lugar" itemprop="areaServed">Santa Rosa, La Pampa, Argentina</p>
+          <p class="servicio-intro" itemprop="description">{{ page.entrada | escape }}</p>
+        </div>
+        <img class="servicio-imagen" src="./assets/{{ page.foto | escape }}" width="{{ page.ancho }}" height="{{ page.alto }}" alt="{{ page.alt | escape }}" fetchpriority="high">
+      </div>
+    </div>
+    <div class="ancho servicio-cuerpo">
+      <div class="servicio-texto">{{ content }}</div>
+      <aside class="servicio-consulta" id="consulta" aria-labelledby="titulo-consulta">
+        <h2 id="titulo-consulta">{{ page.contacto | escape }}</h2>
+        <p>{{ page.consulta | escape }}</p>
+        <a class="boton boton-oscuro" href="mailto:dgbonafina@gmail.com?subject={{ page.contacto | uri_escape }}">Escribime por correo</a>
+        <a class="servicio-firma" href="./curriculum.html">Trayectoria de Darío Bonafina</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="pie">
+    <div class="ancho pie-interior"><a href="./" class="pie-firma">Darío Bonafina</a><span>Consultoría en turismo y hotelería</span><a href="./experiencias-la-pampa.html">Guía de La Pampa</a><a href="./sitemap.xml">Mapa del sitio</a><a class="volver" href="#inicio">Volver arriba</a></div>
+  </footer>
+</body>
+</html>

@@ -35,3 +35,7 @@ Abrir en el navegador: `http://127.0.0.1:8000`
 
 - El primer procesamiento puede tardar más porque Whisper descarga el modelo.
 - Si querés más precisión para voces difíciles, podés cambiar `MODEL_NAME` en `main.py` a `medium` o `large`.
+
+## Consultora de turismo de Darío Bonafina
+
+[Consultoría turística en Santa Rosa, La Pampa](https://dgbonafina.github.io/bonafina/consultora/). Asesoramiento para alojamientos, negocios gastronómicos, agencias de viajes y organismos públicos.
